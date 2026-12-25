@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Apply — New Venture Retreat</title>
+  <meta name="description" content="Apply for a seat at New Venture Retreat, or get in touch with a question.">
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="/">New Venture <span>Retreat</span></a>
+      <nav class="nav">
+        <a href="/">Home</a>
+        <a href="/about.html">About</a>
+        <a href="/schedule.html">Schedule</a>
+        <a href="/contact.html" aria-current="page">Apply</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <section class="hero">
+      <div class="wrap">
+        <span class="eyebrow">Applications</span>
+        <h1>Tell us what you're stuck on.</h1>
+        <p>
+          We read every application ourselves and reply within a week. There's no
+          fee to apply, and a handful of subsidised seats each cohort.
+        </p>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <h2>Application</h2>
+        <p class="lede">
+          Short answers are fine. We're looking for specificity, not polish.
+        </p>
+
+        <!--
+          This form posts to /api/apply, which does not exist yet on a static site.
+          To make it live, either:
+            1. Point the action at a form service (e.g. Formspree, Basin), or
+            2. Add a Worker with a fetch handler to receive the POST.
+          Until then, submissions will 404 — the mailto link below always works.
+        -->
+        <form class="form" action="/api/apply" method="post">
+          <div class="field">
+            <label for="name">Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required>
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+
+          <div class="field">
+            <label for="venture">What are you building?</label>
+            <input id="venture" name="venture" type="text" placeholder="One line is enough">
+          </div>
+
+          <div class="field">
+            <label for="stage">Stage</label>
+            <select id="stage" name="stage">
+              <option value="">Select one</option>
+              <option>Idea / pre-product</option>
+              <option>Building, no revenue yet</option>
+              <option>Early revenue</option>
+              <option>Growing, figuring out scale</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label for="problem">What's the problem you'd bring?</label>
+            <textarea id="problem" name="problem" required></textarea>
+          </div>
+
+          <button type="submit">Submit application</button>
+        </form>
+
+        <p class="note">
+          Prefer email? Write to
+          <a href="mailto:hello@newventureretreat.com">hello@newventureretreat.com</a>
+          and we'll pick it up from there.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-alt">
+      <div class="wrap">
+        <h2>Common questions</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>When is the next cohort?</h3>
+            <p>Autumn, with twelve seats. Dates are confirmed with applicants directly once a place is offered.</p>
+          </div>
+          <div class="card">
+            <h3>Can I bring my co-founder?</h3>
+            <p>Yes, and it's usually worth it — but each person applies separately so the room stays balanced.</p>
+          </div>
+          <div class="card">
+            <h3>Is there a cost?</h3>
+            <p>Yes, and there are subsidised seats. Tell us your situation in the application and we'll be direct about what's possible.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 New Venture Retreat</div>
+      <div><a href="/contact.html">Apply</a> · <a href="/about.html">About</a> · <a href="/schedule.html">Schedule</a></div>
+    </div>
+  </footer>
+
+</body>
+</html>
