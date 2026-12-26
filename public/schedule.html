@@ -72,6 +72,11 @@
       background: #eef4ee;
       color: var(--forest);
     }
+    .cal-cell.past {
+      background: #eceae4;
+      color: #8a867e;
+      border-color: #dcd8cf;
+    }
     .cal-nav-btn {
       background: var(--forest);
       color: #fff;
@@ -199,28 +204,40 @@
       const month = viewDate.getMonth();
 
       label.textContent = viewDate.toLocaleString("en-US", {
-        month: "long",
-        year: "numeric",
+         month: "long",
+         year: "numeric",
       });
 
-      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      let html = dayNames.map((n) => `<div class="cal-day-name">${n}</div>`).join("");
+     const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+     let html = dayNames.map((n) => `<div class="cal-day-name">${n}</div>`).join("");
 
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
+     const firstDay = new Date(year, month, 1).getDay();
+     const daysInMonth = new Date(year, month + 1, 0).getDate();
 
-      for (let i = 0; i < firstDay; i++) {
+     for (let i = 0; i < firstDay; i++) {
         html += `<div class="cal-cell empty"></div>`;
-      }
+     }
 
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ymd = toYmd(new Date(year, month, d));
-        const cls = isBlocked(ymd) ? "booked" : "available";
+     const today = new Date();
+     today.setHours(0, 0, 0, 0);
+
+     for (let d = 1; d <= daysInMonth; d++) {
+        const cellDate = new Date(year, month, d);
+        const ymd = toYmd(cellDate);
+        let cls = "available";
+
+        if (cellDate < today) {
+          cls = "past";
+        } else if (isBlocked(ymd)) {
+          cls = "booked";
+        }
+
         html += `<div class="cal-cell ${cls}">${d}</div>`;
-      }
+     }
 
-      grid.innerHTML = html;
-    }
+     grid.innerHTML = html;
+     }
+    
 
     document.getElementById("prev-month").addEventListener("click", () => {
       viewDate.setMonth(viewDate.getMonth() - 1);
