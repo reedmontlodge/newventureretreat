@@ -3,20 +3,22 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Apply — New Venture Retreat</title>
-  <meta name="description" content="Apply for a seat at New Venture Retreat, or get in touch with a question.">
+  <title>Inquire — Reedmont Lodge</title>
+  <meta name="description" content="Inquire about availability, ask a question, or share a short guest review with a photo.">
   <link rel="stylesheet" href="/styles.css">
+  <!-- Optional: Load Cloudflare Turnstile if your form/site renders the widget client-side -->
+  <!-- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
 </head>
 <body>
 
   <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/">New Venture <span>Retreat</span></a>
+      <a class="brand" href="/">Reedmont <span>Lodge</span></a>
       <nav class="nav">
         <a href="/">Home</a>
         <a href="/about.html">About</a>
         <a href="/schedule.html">Schedule</a>
-        <a href="/contact.html" aria-current="page">Apply</a>
+        <a href="/contact.html" aria-current="page">Inquire</a>
       </nav>
     </div>
   </header>
@@ -25,30 +27,29 @@
 
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">Applications</span>
-        <h1>Tell us what you're stuck on.</h1>
+        <span class="eyebrow">Inquire</span>
+        <h1>Questions, dates, or a quick note from your stay.</h1>
         <p>
-          We read every application ourselves and reply within a week. There's no
-          fee to apply, and a handful of subsidised seats each cohort.
+          Send an inquiry or share a short review and photo. We read every note
+          ourselves and reply to <code>reedmontlodge@gmail.com</code> threads directly.
         </p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Application</h2>
+        <h2>Send an inquiry or review</h2>
         <p class="lede">
-          Short answers are fine. We're looking for specificity, not polish.
+          Short notes are great. Attach an optional photo if you'd like us to consider it for the guest notes below.
         </p>
 
-        <!--
-          This form posts to /api/apply, which does not exist yet on a static site.
-          To make it live, either:
-            1. Point the action at a form service (e.g. Formspree, Basin), or
-            2. Add a Worker with a fetch handler to receive the POST.
-          Until then, submissions will 404 — the mailto link below always works.
-        -->
-        <form class="form" action="/api/apply" method="post">
+        <!-- Replace YOUR_FORM_ID with your Formspree form ID (configured to deliver to reedmontlodge@gmail.com). -->
+        <form
+          class="form"
+          action="https://formspree.io/f/YOUR_FORM_ID"
+          method="POST"
+          enctype="multipart/form-data"
+        >
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
@@ -60,32 +61,37 @@
           </div>
 
           <div class="field">
-            <label for="venture">What are you building?</label>
-            <input id="venture" name="venture" type="text" placeholder="One line is enough">
-          </div>
-
-          <div class="field">
-            <label for="stage">Stage</label>
-            <select id="stage" name="stage">
+            <label for="topic">What is this for?</label>
+            <select id="topic" name="topic">
               <option value="">Select one</option>
-              <option>Idea / pre-product</option>
-              <option>Building, no revenue yet</option>
-              <option>Early revenue</option>
-              <option>Growing, figuring out scale</option>
+              <option>Availability / dates inquiry</option>
+              <option>Group or retreat question</option>
+              <option>Guest review &amp; photo</option>
+              <option>General question</option>
             </select>
           </div>
 
           <div class="field">
-            <label for="problem">What's the problem you'd bring?</label>
-            <textarea id="problem" name="problem" required></textarea>
+            <label for="message">Inquiry or short review</label>
+            <textarea id="message" name="message" required></textarea>
           </div>
 
-          <button type="submit">Submit application</button>
+          <div class="field">
+            <label for="photo">Photo (optional)</label>
+            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
+          </div>
+
+          <!-- Replace YOUR_TURNSTILE_SITE_KEY or enable bot protection in your form provider dashboard -->
+          <div class="field">
+            <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
+          </div>
+
+          <button type="submit">Send inquiry</button>
         </form>
 
         <p class="note">
           Prefer email? Write to
-          <a href="mailto:hello@newventureretreat.com">hello@newventureretreat.com</a>
+          <a href="mailto:reedmontlodge@gmail.com">reedmontlodge@gmail.com</a>
           and we'll pick it up from there.
         </p>
       </div>
@@ -93,19 +99,31 @@
 
     <section class="section-alt">
       <div class="wrap">
+        <h2>Recent guest notes</h2>
+        <div class="grid">
+          <article class="card">
+            <p>"Quiet mornings on the deck and everything worked out of the box."</p>
+            <small>— Alex R.</small>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
         <h2>Common questions</h2>
         <div class="grid">
           <div class="card">
-            <h3>When is the next cohort?</h3>
-            <p>Autumn, with twelve seats. Dates are confirmed with applicants directly once a place is offered.</p>
+            <h3>When are dates confirmed?</h3>
+            <p>Check the Schedule page for live calendar blocks, then send your preferred window to confirm details.</p>
           </div>
           <div class="card">
-            <h3>Can I bring my co-founder?</h3>
-            <p>Yes, and it's usually worth it — but each person applies separately so the room stays balanced.</p>
+            <h3>How do reviews get posted?</h3>
+            <p>Submissions land in our inbox first so we can check for spam and manually add approved notes and photos.</p>
           </div>
           <div class="card">
-            <h3>Is there a cost?</h3>
-            <p>Yes, and there are subsidised seats. Tell us your situation in the application and we'll be direct about what's possible.</p>
+            <h3>Can we bring a group?</h3>
+            <p>Yes—include your headcount and target dates in the inquiry so we can confirm fit.</p>
           </div>
         </div>
       </div>
@@ -115,8 +133,8 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div>© 2026 New Venture Retreat</div>
-      <div><a href="/contact.html">Apply</a> · <a href="/about.html">About</a> · <a href="/schedule.html">Schedule</a></div>
+      <div>© 2026 Reedmont Lodge</div>
+      <div><a href="/contact.html">Inquire</a> · <a href="/about.html">About</a> · <a href="/schedule.html">Schedule</a></div>
     </div>
   </footer>
 
