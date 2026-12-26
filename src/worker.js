@@ -2,99 +2,93 @@ export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
 
-    if (url.pathname === "/api/availability") {
-      return handleAvailability(request, env);
+    if (url.pathname === "/api/availability" && request.method === "GET") {
+      return handleAvailability(env);
     }
 
-    return env.ASSETS.fetch(request);
-  },
-
-  async scheduled(event, env, ctx) {
-    if (env.AIRBNB_ICS_URL) {
-      ctx.waitUntil(refreshLiveCache(env));
+    if (url.pathname === "/api/inquire" && request.method === "POST") {
+      return handleInquire(request, env);
     }
+
+    if (env.ASSETS) {
+      return env.ASSETS.fetch(request);
+    }
+
+    return new Response("Not found", { status: 404 });
   },
 };
 
-
-async function handleAvailability(request, env) {
-  let icsText;
-  let source = "dummy";
-  const hasUrl = Boolean(env.AIRBNB_ICS_URL);
-
-  if (env.AIRBNB_ICS_URL) {
-    try {
-      const res = await fetch(env.AIRBNB_ICS_URL, {
-        headers: { "User-Agent": "ReedmontLodge-CalendarSync/1.0" },
-      });
-      if (!res.ok) {
-        return jsonResponse(
-          { updatedAt: null, source: "airbnb", blockedRanges: [], hasUrl, error: `iCal fetch failed: ${res.status}` },
-          502
-        );
-      }
-      icsText = await res.text();
-      source = "airbnb";
-    } catch (err) {
-      return jsonResponse(
-        { updatedAt: null, source: "airbnb", blockedRanges: [], hasUrl, error: String(err) },
-        502
-      );
-    }
-  } else {
-    const dummyUrl = new URL("/dummy.ics", request.url);
-    const res = await env.ASSETS.fetch(new Request(dummyUrl));
-    if (!res.ok) {
-      return jsonResponse(
-        { updatedAt: null, source: "dummy", blockedRanges: [], hasUrl, error: "dummy.ics not found" },
-        404
-      );
-    }
-    icsText = await res.text();
+async function handleAvailability(env) {
+  const icsUrl = env.AIRBNB_ICS_URL;
+  if (!icsUrl) {
+    return jsonResponse({ source: "none", booked: [] }, 200);
   }
 
-  return jsonResponse({
-    updatedAt: new Date().toISOString(),
-    source,
-    hasUrl,
-    blockedRanges: parseIcsRanges(icsText),
-  });
+  const res = await fetch(icsUrl);
+  if (!res.ok) {
+    return jsonResponse({ source: "error", booked: [] }, 502);
+  }
+
+  const icsText = await res.text();
+  const booked = parseIcsRanges(icsText);
+  return jsonResponse({ source: "airbnb", booked }, 200);
 }
 
-async function refreshLiveCache(env) {
-  // Placeholder for hourly cron warming once AIRBNB_ICS_URL is added
-  await fetch(env.AIRBNB_ICS_URL, {
-    headers: { "User-Agent": "ReedmontLodge-CalendarSync/1.0" },
-  });
-}
-
-function parseIcsRanges(ics) {
-  const unfolded = ics.replace(/\r?\n[ \t]/g, "");
-  const events = unfolded.split("BEGIN:VEVENT").slice(1);
+function parseIcsRanges(icsText) {
   const ranges = [];
+  const blocks = icsText.split("BEGIN:VEVENT").slice(1);
 
-  for (const block of events) {
+  for (const block of blocks) {
     const startMatch = block.match(/DTSTART[^:]*:(\d{8})/);
     const endMatch = block.match(/DTEND[^:]*:(\d{8})/);
-    if (!startMatch) continue;
-
-    const start = formatYmd(startMatch[1]);
-    const end = endMatch ? formatYmd(endMatch[1]) : start;
-    ranges.push({ start, end });
+    if (startMatch && endMatch) {
+      ranges.push({
+        start: formatYmd(startMatch[1]),
+        end: formatYmd(endMatch[1]),
+      });
+    }
   }
   return ranges;
 }
 
-function formatYmd(yyyymmdd) {
-  return `${yyyymmdd.slice(0, 4)}-${yyyymmdd.slice(4, 6)}-${yyyymmdd.slice(6, 8)}`;
+function formatYmd(ymd) {
+  return `${ymd.slice(0, 4)}-${ymd.slice(4, 6)}-${ymd.slice(6, 8)}`;
+}
+
+async function handleInquire(request, env) {
+  if (!env.INQUIRIES) {
+    return new Response("INQUIRIES binding is missing.", { status: 500 });
+  }
+
+  const formData = await request.formData();
+  const name = String(formData.get("name") || "").trim();
+  const email = String(formData.get("email") || "").trim();
+  const message = String(formData.get("message") || "").trim();
+
+  if (!name || !email || !message) {
+    return new Response("Please fill out name, email, and message.", { status: 400 });
+  }
+
+  const timestamp = new Date().toISOString();
+  const key = `inquiry:${timestamp}:${crypto.randomUUID().slice(0, 8)}`;
+  const entry = [
+    `Timestamp: ${timestamp}`,
+    `Name: ${name}`,
+    `Email: ${email}`,
+    `Message: ${message}`,
+  ].join("\n");
+
+  await env.INQUIRIES.put(key, entry);
+
+  return new Response("Thanks! Your inquiry has been saved.", {
+    status: 200,
+    headers: { "content-type": "text/plain; charset=utf-8" },
+  });
 }
 
 function jsonResponse(data, status = 200) {
   return new Response(JSON.stringify(data), {
     status,
-    headers: {
-      "content-type": "application/json; charset=utf-8",
-      "access-control-allow-origin": "*",
-    },
+    headers: { "content-type": "application/json; charset=utf-8" },
   });
 }
