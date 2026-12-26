@@ -4,10 +4,8 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Inquire — Reedmont Lodge</title>
-  <meta name="description" content="Inquire about availability, ask a question, or share a short guest review with a photo.">
+  <meta name="description" content="Inquire about availability, ask a question, or leave a short note for Reedmont Lodge.">
   <link rel="stylesheet" href="/styles.css">
-  <!-- Optional: Load Cloudflare Turnstile if your form/site renders the widget client-side -->
-  <!-- <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script> -->
 </head>
 <body>
 
@@ -28,28 +26,22 @@
     <section class="hero">
       <div class="wrap">
         <span class="eyebrow">Inquire</span>
-        <h1>Questions, dates, or a quick note from your stay.</h1>
+        <h1>Questions, dates, or a quick note.</h1>
         <p>
-          Send an inquiry or share a short review and photo. We read every note
-          ourselves and reply to <code>reedmontlodge@gmail.com</code> threads directly.
+          Send an inquiry or short note and we will review it directly. You can
+          also reach us at <code>reedmontlodge@gmail.com</code>.
         </p>
       </div>
     </section>
 
     <section>
       <div class="wrap">
-        <h2>Send an inquiry or review</h2>
+        <h2>Send an inquiry</h2>
         <p class="lede">
-          Short notes are great. Attach an optional photo if you'd like us to consider it for the guest notes below.
+          Keep it short and include your preferred dates or question.
         </p>
 
-        <!-- Replace YOUR_FORM_ID with your Formspree form ID (configured to deliver to reedmontlodge@gmail.com). -->
-        <form
-          class="form"
-          action="https://formspree.io/f/YOUR_FORM_ID"
-          method="POST"
-          enctype="multipart/form-data"
-        >
+        <form class="form" action="/api/inquire" method="POST">
           <div class="field">
             <label for="name">Name</label>
             <input id="name" name="name" type="text" autocomplete="name" required>
@@ -61,29 +53,8 @@
           </div>
 
           <div class="field">
-            <label for="topic">What is this for?</label>
-            <select id="topic" name="topic">
-              <option value="">Select one</option>
-              <option>Availability / dates inquiry</option>
-              <option>Group or retreat question</option>
-              <option>Guest review &amp; photo</option>
-              <option>General question</option>
-            </select>
-          </div>
-
-          <div class="field">
-            <label for="message">Inquiry or short review</label>
+            <label for="message">Message</label>
             <textarea id="message" name="message" required></textarea>
-          </div>
-
-          <div class="field">
-            <label for="photo">Photo (optional)</label>
-            <input id="photo" name="photo" type="file" accept="image/jpeg,image/png,image/webp">
-          </div>
-
-          <!-- Replace YOUR_TURNSTILE_SITE_KEY or enable bot protection in your form provider dashboard -->
-          <div class="field">
-            <div class="cf-turnstile" data-sitekey="YOUR_TURNSTILE_SITE_KEY"></div>
           </div>
 
           <button type="submit">Send inquiry</button>
@@ -119,7 +90,7 @@
           </div>
           <div class="card">
             <h3>How do reviews get posted?</h3>
-            <p>Submissions land in our inbox first so we can check for spam and manually add approved notes and photos.</p>
+            <p>Submissions are saved for review first so we can keep the page clean and manually add approved notes.</p>
           </div>
           <div class="card">
             <h3>Can we bring a group?</h3>
@@ -140,3 +111,7 @@
 
 </body>
 </html>
+```[cite: 1]
+
+### Quick check
+* Save and deploy `contact.html` alongside `worker.js`, then test one submission to confirm it lands inside your `INQUIRIES` KV namespace 🚀🧪✅.
