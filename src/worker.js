@@ -16,6 +16,7 @@ export default {
   },
 };
 
+
 async function handleAvailability(request, env) {
   let icsText;
   let source = "dummy";
