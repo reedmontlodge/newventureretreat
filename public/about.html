@@ -6,6 +6,83 @@
   <title>Property — New Venture Retreat</title>
   <meta name="description" content="Explore the layout, amenities, house standards, and Smoky Mountains location for New Venture Retreat at 520 New Venture Way, Sevierville, TN 37876.">
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    /* Dark forest-green header matching index.html */
+    .site-header {
+      background: #233329;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .site-header .brand,
+    .site-header .brand span {
+      color: #f4f1ea;
+    }
+    .site-header .nav a {
+      color: rgba(244, 241, 234, 0.82);
+    }
+    .site-header .nav a:hover,
+    .site-header .nav a[aria-current="page"] {
+      color: #ffffff;
+      border-color: rgba(255, 255, 255, 0.65);
+    }
+
+    /* Full-width hero with deck sunset background */
+    .hero {
+      position: relative;
+      display: flex;
+      align-items: center;
+      min-height: 55vh;
+      padding: 4rem 0;
+      background-image:
+        linear-gradient(
+          90deg,
+          rgba(22, 34, 28, 0.82) 0%,
+          rgba(22, 34, 28, 0.60) 55%,
+          rgba(22, 34, 28, 0.35) 100%
+        ),
+        url("/deck-view.webp");
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+    .hero > .wrap {
+      width: 100%;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      line-height: 1.1;
+      margin: 0.4rem 0 0.9rem;
+      max-width: 18ch;
+      color: #ffffff;
+    }
+    .hero p {
+      font-size: 1.05rem;
+      line-height: 1.6;
+      margin: 0 0 1.25rem;
+      max-width: 54ch;
+      color: rgba(244, 241, 234, 0.92);
+    }
+    .hero-specs {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.5rem 1rem;
+      margin-top: 0.5rem;
+      padding: 0.55rem 1rem;
+      border-radius: 0.5rem;
+      background: rgba(22, 34, 28, 0.68);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      color: #f4f1ea;
+      font-size: 0.88rem;
+    }
+    @media (max-width: 52rem) {
+      .hero {
+        min-height: auto;
+        padding: 3rem 0;
+      }
+      .hero h1 {
+        max-width: none;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -32,6 +109,13 @@
           Sevierville, TN 37876—set up so guests can unpack once, cook real meals,
           and spend their days outdoors or resting comfortably.
         </p>
+        <div class="hero-specs">
+          <span>10 Guests</span>
+          <span>·</span>
+          <span>4 Bedrooms + Game Room</span>
+          <span>·</span>
+          <span>4.5 Bathrooms</span>
+        </div>
       </div>
     </section>
 
@@ -63,17 +147,17 @@
       <div class="wrap">
         <h2>Inside the stay</h2>
         <p class="lede">
-          Swap these placeholders with your exact room counts, gear, and outdoor features.
+          Designed for families and groups with room to gather together and space to unwind.
         </p>
 
         <div class="grid">
           <div class="card">
             <h3>Living &amp; dining</h3>
-            <p>Main gathering area, dining table for [X] guests, and a stocked kitchen for breakfasts and dinners.</p>
+            <p>Main gathering area, dining table for 10 guests, and a stocked kitchen for breakfasts and dinners.</p>
           </div>
           <div class="card">
-            <h3>Sleeping quarters</h3>
-            <p>[X] bedrooms with [bed configurations], quality linens, and room for luggage.</p>
+            <h3>Sleeping quarters &amp; game room</h3>
+            <p>4 dedicated bedrooms, 4.5 bathrooms, plus a separate game room so everyone has room to relax.</p>
           </div>
           <div class="card">
             <h3>Outdoor areas</h3>
