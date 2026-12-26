@@ -3,9 +3,72 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Schedule — New Venture Retreat</title>
-  <meta name="description" content="The four-day arc of New Venture Retreat: arrival, deep work, working sessions, and the final plan.">
+  <title>Availability — New Venture Retreat</title>
+  <meta name="description" content="Check live availability for New Venture Retreat at 520 New Venture Way, Sevierville, TN 37876.">
   <link rel="stylesheet" href="/styles.css">
+  <style>
+    .cal-wrap {
+      max-width: 44rem;
+      margin-top: 2rem;
+    }
+    .cal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .cal-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 0.35rem;
+      text-align: center;
+    }
+    .cal-day-name {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      padding-bottom: 0.5rem;
+    }
+    .cal-cell {
+      padding: 0.65rem 0.25rem;
+      border: 1px solid var(--rule);
+      border-radius: 0.35rem;
+      background: #fff;
+      font-size: 0.92rem;
+    }
+    .cal-cell.empty {
+      background: transparent;
+      border-color: transparent;
+    }
+    .cal-cell.booked {
+      background: #f3e0dc;
+      color: #7d2e24;
+      text-decoration: line-through;
+    }
+    .cal-cell.available {
+      background: #eef4ee;
+      color: var(--forest);
+    }
+    .cal-nav-btn {
+      background: var(--forest);
+      color: #fff;
+      border: none;
+      border-radius: 0.35rem;
+      padding: 0.45rem 0.9rem;
+      cursor: pointer;
+      font: inherit;
+      font-size: 0.85rem;
+    }
+    .cal-nav-btn:hover {
+      background: var(--moss);
+    }
+    .cal-meta {
+      margin-top: 1rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+  </style>
 </head>
 <body>
 
@@ -14,9 +77,9 @@
       <a class="brand" href="/">New Venture <span>Retreat</span></a>
       <nav class="nav">
         <a href="/">Home</a>
-        <a href="/about.html">About</a>
-        <a href="/schedule.html" aria-current="page">Schedule</a>
-        <a href="/contact.html">Apply</a>
+        <a href="/about.html">Property</a>
+        <a href="/schedule.html" aria-current="page">Availability</a>
+        <a href="/contact.html">Inquire</a>
       </nav>
     </div>
   </header>
@@ -25,88 +88,54 @@
 
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">The Schedule</span>
-        <h1>Four days, one arc.</h1>
+        <span class="eyebrow">Calendar &amp; Booking</span>
+        <h1>Check availability</h1>
         <p>
-          Arrive with a question. Leave with a plan you've already defended out loud.
-          Here's how the days are shaped.
+          520 New Venture Way, Sevierville, TN 37876. Calendar dates sync from our
+          Airbnb listing and are confirmed prior to payment.
         </p>
+        <div class="btn-row">
+          <a class="btn btn-primary" href="https://www.airbnb.com/rooms/1821319657668940454" target="_blank" rel="noopener">Book on Airbnb</a>
+          <a class="btn btn-ghost" href="/contact.html">Send an inquiry</a>
+        </div>
       </div>
     </section>
 
     <section>
       <div class="wrap">
+        <h2>Live calendar</h2>
+        <p class="lede">
+          Green dates appear open; crossed-out dates are already reserved or blocked.
+        </p>
 
-        <div class="day">
-          <span class="day-label">Day One</span>
-          <h3>Arrive and name the problem</h3>
-          <ul class="slots">
-            <li><time>14:00</time><span>Arrivals, room keys, and a walk around the property</span></li>
-            <li><time>17:00</time><span>Opening circle — each person states, in one sentence, what they came to solve</span></li>
-            <li><time>18:30</time><span>Dinner at the long table</span></li>
-            <li><time>20:00</time><span>Quiet hours. Write the question down properly before you sleep.</span></li>
-          </ul>
+        <div class="cal-wrap">
+          <div class="cal-header">
+            <button type="button" class="cal-nav-btn" id="prev-month">&larr; Prev</button>
+            <strong id="month-label">Loading…</strong>
+            <button type="button" class="cal-nav-btn" id="next-month">Next &rarr;</button>
+          </div>
+          <div class="cal-grid" id="cal-grid"></div>
+          <p class="cal-meta" id="cal-status">Loading availability…</p>
         </div>
-
-        <div class="day">
-          <span class="day-label">Day Two</span>
-          <h3>Deep work and first passes</h3>
-          <ul class="slots">
-            <li><time>07:30</time><span>Breakfast, silent</span></li>
-            <li><time>08:30</time><span>Protected deep work block — three hours, no conversation</span></li>
-            <li><time>12:00</time><span>Lunch</span></li>
-            <li><time>13:30</time><span>Working sessions — four participants present, twenty minutes each</span></li>
-            <li><time>16:30</time><span>Free block: trails, naps, or more work</span></li>
-            <li><time>18:30</time><span>Dinner</span></li>
-          </ul>
-        </div>
-
-        <div class="day">
-          <span class="day-label">Day Three</span>
-          <h3>The hard middle</h3>
-          <ul class="slots">
-            <li><time>07:30</time><span>Breakfast, silent</span></li>
-            <li><time>08:30</time><span>Protected deep work block</span></li>
-            <li><time>12:00</time><span>Lunch</span></li>
-            <li><time>13:30</time><span>Working sessions — the remaining eight participants</span></li>
-            <li><time>16:30</time><span>One-on-one pairings, assigned by the facilitators</span></li>
-            <li><time>18:30</time><span>Dinner, then an early night</span></li>
-          </ul>
-        </div>
-
-        <div class="day">
-          <span class="day-label">Day Four</span>
-          <h3>Commit to ninety days</h3>
-          <ul class="slots">
-            <li><time>07:30</time><span>Breakfast, silent</span></li>
-            <li><time>08:30</time><span>Final deep work block — write the plan</span></li>
-            <li><time>11:30</time><span>Read it aloud to the room. Take the questions.</span></li>
-            <li><time>13:00</time><span>Lunch and departures</span></li>
-          </ul>
-        </div>
-
       </div>
     </section>
 
     <section class="section-alt">
       <div class="wrap">
-        <h2>What's included</h2>
+        <h2>Before you book</h2>
         <div class="grid">
           <div class="card">
-            <h3>Everything on site</h3>
-            <p>Four nights in a single room, all meals, workspace, and the run of the property.</p>
+            <h3>Check-in &amp; check-out</h3>
+            <p>Check-in is 4:00 PM; check-out is 10:00 AM. Early or late requests depend on turnover.</p>
           </div>
           <div class="card">
-            <h3>Transfers</h3>
-            <p>Pickup and drop-off from the nearest airport on arrival and departure days.</p>
+            <h3>Sync disclaimer</h3>
+            <p>iCal feeds can lag slightly behind live reservations. Treat this view as informational until confirmed.</p>
           </div>
           <div class="card">
-            <h3>Follow-through</h3>
-            <p>Two group calls in the ninety days after you leave, to check the plan is still alive.</p>
+            <h3>Direct questions</h3>
+            <p>Reach out with your dates and guest count for multi-week stays or arrival questions.</p>
           </div>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="/contact.html">Apply for a seat</a>
         </div>
       </div>
     </section>
@@ -115,10 +144,86 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <div>© 2026 New Venture Retreat</div>
-      <div><a href="/contact.html">Apply</a> · <a href="/about.html">About</a> · <a href="/schedule.html">Schedule</a></div>
+      <div>© 2026 Reedmont Lodge · 520 New Venture Way, Sevierville, TN 37876</div>
+      <div><a href="/contact.html">Inquire</a> · <a href="/about.html">Property</a> · <a href="/schedule.html">Availability</a></div>
     </div>
   </footer>
+
+  <script>
+    let blockedRanges = [];
+    let viewDate = new Date();
+    viewDate.setDate(1);
+
+    function toYmd(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function isBlocked(ymd) {
+      return blockedRanges.some((r) => ymd >= r.start && ymd < r.end);
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("cal-grid");
+      const label = document.getElementById("month-label");
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+
+      label.textContent = viewDate.toLocaleString("en-US", {
+        month: "long",
+        year: "numeric",
+      });
+
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      let html = dayNames.map((n) => `<div class="cal-day-name">${n}</div>`).join("");
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ymd = toYmd(new Date(year, month, d));
+        const cls = isBlocked(ymd) ? "booked" : "available";
+        html += `<div class="cal-cell ${cls}">${d}</div>`;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    document.getElementById("prev-month").addEventListener("click", () => {
+      viewDate.setMonth(viewDate.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById("next-month").addEventListener("click", () => {
+      viewDate.setMonth(viewDate.getMonth() + 1);
+      renderCalendar();
+    });
+
+    async function loadAvailability() {
+      const status = document.getElementById("cal-status");
+      try {
+        const res = await fetch("/api/availability");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        blockedRanges = Array.isArray(data.blockedRanges) ? data.blockedRanges : [];
+        status.textContent = data.updatedAt
+          ? `Last synced: ${new Date(data.updatedAt).toLocaleString()}`
+          : "Calendar loaded (waiting for AIRBNB_ICS_URL secret).";
+      } catch (err) {
+        status.textContent = "Live sync unavailable right now — please confirm dates on Airbnb.";
+      }
+      renderCalendar();
+    }
+
+    renderCalendar();
+    loadAvailability();
+  </script>
 
 </body>
 </html>
