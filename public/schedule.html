@@ -249,16 +249,18 @@
       renderCalendar();
     });
 
-    async function loadAvailability() {
+   async function loadAvailability() {
       const status = document.getElementById("cal-status");
       try {
         const res = await fetch("/api/availability");
         if (!res.ok) throw new Error(`HTTP ${res.status}`);
         const data = await res.json();
-        blockedRanges = Array.isArray(data.blockedRanges) ? data.blockedRanges : [];
+        blockedRanges = Array.isArray(data.booked) ? data.booked : [];
         status.textContent = data.updatedAt
           ? `Last synced: ${new Date(data.updatedAt).toLocaleString()}`
-          : "Calendar loaded (waiting for AIRBNB_ICS_URL secret).";
+          : data.source === "airbnb"
+            ? "Synced with Airbnb calendar."
+            : "Calendar loaded (waiting for AIRBNB_ICS_URL secret).";
       } catch (err) {
         status.textContent = "Live sync unavailable right now — please confirm dates on Airbnb.";
       }
