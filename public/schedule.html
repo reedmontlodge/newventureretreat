@@ -7,35 +7,57 @@
   <meta name="description" content="Check live availability for New Venture Retreat at 520 New Venture Way, Sevierville, TN 37876.">
   <link rel="stylesheet" href="/styles.css">
   <style>
-    .cal-wrap {
-      max-width: 44rem;
-      margin-top: 2rem;
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 2.5rem;
+      align-items: start;
+    }
+    .hero .wrap.hero-split-wrap {
+      max-width: var(--max);
+    }
+    .cal-card {
+      background: var(--cream);
+      color: var(--ink);
+      border-radius: 0.75rem;
+      padding: 1.5rem;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.18);
+    }
+    .cal-card h2 {
+      font-size: 1.35rem;
+      color: var(--forest);
+      margin-bottom: 0.25rem;
+    }
+    .cal-card .cal-sub {
+      font-size: 0.9rem;
+      color: var(--muted);
+      margin: 0 0 1.1rem;
     }
     .cal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-bottom: 1rem;
+      margin-bottom: 0.85rem;
     }
     .cal-grid {
       display: grid;
       grid-template-columns: repeat(7, 1fr);
-      gap: 0.35rem;
+      gap: 0.3rem;
       text-align: center;
     }
     .cal-day-name {
-      font-size: 0.78rem;
+      font-size: 0.72rem;
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
-      padding-bottom: 0.5rem;
+      padding-bottom: 0.35rem;
     }
     .cal-cell {
-      padding: 0.65rem 0.25rem;
+      padding: 0.55rem 0.2rem;
       border: 1px solid var(--rule);
       border-radius: 0.35rem;
       background: #fff;
-      font-size: 0.92rem;
+      font-size: 0.88rem;
     }
     .cal-cell.empty {
       background: transparent;
@@ -55,18 +77,24 @@
       color: #fff;
       border: none;
       border-radius: 0.35rem;
-      padding: 0.45rem 0.9rem;
+      padding: 0.4rem 0.8rem;
       cursor: pointer;
       font: inherit;
-      font-size: 0.85rem;
+      font-size: 0.82rem;
     }
     .cal-nav-btn:hover {
       background: var(--moss);
     }
     .cal-meta {
-      margin-top: 1rem;
-      font-size: 0.85rem;
+      margin: 0.9rem 0 0;
+      font-size: 0.8rem;
       color: var(--muted);
+    }
+    @media (max-width: 52rem) {
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
     }
   </style>
 </head>
@@ -87,35 +115,34 @@
   <main>
 
     <section class="hero">
-      <div class="wrap">
-        <span class="eyebrow">Calendar &amp; Booking</span>
-        <h1>Check availability</h1>
-        <p>
-          520 New Venture Way, Sevierville, TN 37876. Calendar dates sync from our
-          Airbnb listing and are confirmed prior to payment.
-        </p>
-        <div class="btn-row">
-          <a class="btn btn-primary" href="https://www.airbnb.com/rooms/1821319657668940454" target="_blank" rel="noopener">Book on Airbnb</a>
-          <a class="btn btn-ghost" href="/contact.html">Send an inquiry</a>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <div class="wrap">
-        <h2>Live calendar</h2>
-        <p class="lede">
-          Green dates appear open; crossed-out dates are already reserved or blocked.
-        </p>
-
-        <div class="cal-wrap">
-          <div class="cal-header">
-            <button type="button" class="cal-nav-btn" id="prev-month">&larr; Prev</button>
-            <strong id="month-label">Loading…</strong>
-            <button type="button" class="cal-nav-btn" id="next-month">Next &rarr;</button>
+      <div class="wrap hero-split-wrap">
+        <div class="hero-split">
+          <div>
+            <span class="eyebrow">Calendar &amp; Booking</span>
+            <h1>Check availability</h1>
+            <p>
+              520 New Venture Way, Sevierville, TN 37876. Calendar dates sync from our
+              Airbnb listing and are confirmed prior to payment.
+            </p>
+            <div class="btn-row">
+              <a class="btn btn-primary" href="https://www.airbnb.com/rooms/1821319657668940454" target="_blank" rel="noopener">Book on Airbnb</a>
+              <a class="btn btn-ghost" href="/contact.html">Send an inquiry</a>
+            </div>
           </div>
-          <div class="cal-grid" id="cal-grid"></div>
-          <p class="cal-meta" id="cal-status">Loading availability…</p>
+
+          <div class="cal-card">
+            <h2>Live calendar</h2>
+            <p class="cal-sub">
+              Green dates appear open; crossed-out dates are reserved or blocked.
+            </p>
+            <div class="cal-header">
+              <button type="button" class="cal-nav-btn" id="prev-month">&larr; Prev</button>
+              <strong id="month-label">Loading…</strong>
+              <button type="button" class="cal-nav-btn" id="next-month">Next &rarr;</button>
+            </div>
+            <div class="cal-grid" id="cal-grid"></div>
+            <p class="cal-meta" id="cal-status">Loading availability…</p>
+          </div>
         </div>
       </div>
     </section>
@@ -126,104 +153,4 @@
         <div class="grid">
           <div class="card">
             <h3>Check-in &amp; check-out</h3>
-            <p>Check-in is 4:00 PM; check-out is 10:00 AM. Early or late requests depend on turnover.</p>
-          </div>
-          <div class="card">
-            <h3>Sync disclaimer</h3>
-            <p>iCal feeds can lag slightly behind live reservations. Treat this view as informational until confirmed.</p>
-          </div>
-          <div class="card">
-            <h3>Direct questions</h3>
-            <p>Reach out with your dates and guest count for multi-week stays or arrival questions.</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-  </main>
-
-  <footer class="site-footer">
-    <div class="wrap">
-      <div>© 2026 Reedmont Lodge · 520 New Venture Way, Sevierville, TN 37876</div>
-      <div><a href="/contact.html">Inquire</a> · <a href="/about.html">Property</a> · <a href="/schedule.html">Availability</a></div>
-    </div>
-  </footer>
-
-  <script>
-    let blockedRanges = [];
-    let viewDate = new Date();
-    viewDate.setDate(1);
-
-    function toYmd(d) {
-      const y = d.getFullYear();
-      const m = String(d.getMonth() + 1).padStart(2, "0");
-      const day = String(d.getDate()).padStart(2, "0");
-      return `${y}-${m}-${day}`;
-    }
-
-    function isBlocked(ymd) {
-      return blockedRanges.some((r) => ymd >= r.start && ymd < r.end);
-    }
-
-    function renderCalendar() {
-      const grid = document.getElementById("cal-grid");
-      const label = document.getElementById("month-label");
-      const year = viewDate.getFullYear();
-      const month = viewDate.getMonth();
-
-      label.textContent = viewDate.toLocaleString("en-US", {
-        month: "long",
-        year: "numeric",
-      });
-
-      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-      let html = dayNames.map((n) => `<div class="cal-day-name">${n}</div>`).join("");
-
-      const firstDay = new Date(year, month, 1).getDay();
-      const daysInMonth = new Date(year, month + 1, 0).getDate();
-
-      for (let i = 0; i < firstDay; i++) {
-        html += `<div class="cal-cell empty"></div>`;
-      }
-
-      for (let d = 1; d <= daysInMonth; d++) {
-        const ymd = toYmd(new Date(year, month, d));
-        const cls = isBlocked(ymd) ? "booked" : "available";
-        html += `<div class="cal-cell ${cls}">${d}</div>`;
-      }
-
-      grid.innerHTML = html;
-    }
-
-    document.getElementById("prev-month").addEventListener("click", () => {
-      viewDate.setMonth(viewDate.getMonth() - 1);
-      renderCalendar();
-    });
-
-    document.getElementById("next-month").addEventListener("click", () => {
-      viewDate.setMonth(viewDate.getMonth() + 1);
-      renderCalendar();
-    });
-
-    async function loadAvailability() {
-      const status = document.getElementById("cal-status");
-      try {
-        const res = await fetch("/api/availability");
-        if (!res.ok) throw new Error(`HTTP ${res.status}`);
-        const data = await res.json();
-        blockedRanges = Array.isArray(data.blockedRanges) ? data.blockedRanges : [];
-        status.textContent = data.updatedAt
-          ? `Last synced: ${new Date(data.updatedAt).toLocaleString()}`
-          : "Calendar loaded (waiting for AIRBNB_ICS_URL secret).";
-      } catch (err) {
-        status.textContent = "Live sync unavailable right now — please confirm dates on Airbnb.";
-      }
-      renderCalendar();
-    }
-
-    renderCalendar();
-    loadAvailability();
-  </script>
-
-</body>
-</html>
+            <p>Check-in is 4:00 PM; check-out is
