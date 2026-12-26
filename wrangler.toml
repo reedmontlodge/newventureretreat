@@ -8,3 +8,9 @@ binding = "ASSETS"
 
 [triggers]
 crons = ["0 * * * *"]
+
+# ...
+[[kv_namespaces]]
+binding = "INQUIRIES"
+id = "d9e06d8901e2405ebb5c830192ec74c2"
+# ...
