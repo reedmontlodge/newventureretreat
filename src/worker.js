@@ -20,18 +20,24 @@ export default {
 async function handleAvailability(request, env) {
   let icsText;
   let source = "dummy";
+  const hasUrl = Boolean(env.AIRBNB_ICS_URL);
 
   if (env.AIRBNB_ICS_URL) {
     try {
       const res = await fetch(env.AIRBNB_ICS_URL, {
         headers: { "User-Agent": "ReedmontLodge-CalendarSync/1.0" },
       });
-      if (!res.ok) throw new Error(`iCal fetch failed: ${res.status}`);
+      if (!res.ok) {
+        return jsonResponse(
+          { updatedAt: null, source: "airbnb", blockedRanges: [], hasUrl, error: `iCal fetch failed: ${res.status}` },
+          502
+        );
+      }
       icsText = await res.text();
       source = "airbnb";
     } catch (err) {
       return jsonResponse(
-        { updatedAt: null, source: "airbnb", blockedRanges: [], error: String(err) },
+        { updatedAt: null, source: "airbnb", blockedRanges: [], hasUrl, error: String(err) },
         502
       );
     }
@@ -40,7 +46,7 @@ async function handleAvailability(request, env) {
     const res = await env.ASSETS.fetch(new Request(dummyUrl));
     if (!res.ok) {
       return jsonResponse(
-        { updatedAt: null, source: "dummy", blockedRanges: [], error: "dummy.ics not found" },
+        { updatedAt: null, source: "dummy", blockedRanges: [], hasUrl, error: "dummy.ics not found" },
         404
       );
     }
@@ -50,6 +56,7 @@ async function handleAvailability(request, env) {
   return jsonResponse({
     updatedAt: new Date().toISOString(),
     source,
+    hasUrl,
     blockedRanges: parseIcsRanges(icsText),
   });
 }
