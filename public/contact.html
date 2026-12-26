@@ -109,6 +109,38 @@
     </div>
   </footer>
 
+<script>
+  const form = document.querySelector(".form");
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault(); // stop the browser from leaving the page
+
+    const btn = form.querySelector("button[type='submit']");
+    const originalText = btn.textContent;
+    btn.disabled = true;
+    btn.textContent = "Sending...";
+
+    try {
+      const res = await fetch(form.action, {
+        method: "POST",
+        body: new FormData(form),
+      });
+      const text = await res.text();
+
+      if (res.ok) {
+        alert(text); // popup message
+        form.reset(); // clear the form fields
+      } else {
+        alert(text || "Something went wrong. Please try again.");
+      }
+    } catch (err) {
+      alert("Network error. Please try again or email reedmontlodge@gmail.com.");
+    } finally {
+      btn.disabled = false;
+      btn.textContent = originalText;
+    }
+  });
+</script>
 </body>
 </html>
 ```[cite: 1]
