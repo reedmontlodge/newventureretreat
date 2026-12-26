@@ -153,4 +153,106 @@
         <div class="grid">
           <div class="card">
             <h3>Check-in &amp; check-out</h3>
-            <p>Check-in is 4:00 PM; check-out is
+            <p>Check-in is 4:00 PM; check-out is 10:00 AM. Early or late requests depend on turnover.</p>
+          </div>
+          <div class="card">
+            <h3>Sync disclaimer</h3>
+            <p>iCal feeds can lag slightly behind live reservations. Treat this view as informational until confirmed.</p>
+          </div>
+          <div class="card">
+            <h3>Direct questions</h3>
+            <p>Reach out with your dates and guest count for multi-week stays or arrival questions.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>© 2026 Reedmont Lodge · 520 New Venture Way, Sevierville, TN 37876</div>
+      <div><a href="/contact.html">Inquire</a> · <a href="/about.html">Property</a> · <a href="/schedule.html">Availability</a></div>
+    </div>
+  </footer>
+
+  <script>
+    let blockedRanges = [];
+    let viewDate = new Date();
+    viewDate.setDate(1);
+
+    function toYmd(d) {
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}-${m}-${day}`;
+    }
+
+    function isBlocked(ymd) {
+      return blockedRanges.some((r) => ymd >= r.start && ymd < r.end);
+    }
+
+    function renderCalendar() {
+      const grid = document.getElementById("cal-grid");
+      const label = document.getElementById("month-label");
+      const year = viewDate.getFullYear();
+      const month = viewDate.getMonth();
+
+      label.textContent = viewDate.toLocaleString("en-US", {
+        month: "long",
+        year: "numeric",
+      });
+
+      const dayNames = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+      let html = dayNames.map((n) => `<div class="cal-day-name">${n}</div>`).join("");
+
+      const firstDay = new Date(year, month, 1).getDay();
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      for (let d = 1; d <= daysInMonth; d++) {
+        const ymd = toYmd(new Date(year, month, d));
+        const cls = isBlocked(ymd) ? "booked" : "available";
+        html += `<div class="cal-cell ${cls}">${d}</div>`;
+      }
+
+      grid.innerHTML = html;
+    }
+
+    document.getElementById("prev-month").addEventListener("click", () => {
+      viewDate.setMonth(viewDate.getMonth() - 1);
+      renderCalendar();
+    });
+
+    document.getElementById("next-month").addEventListener("click", () => {
+      viewDate.setMonth(viewDate.getMonth() + 1);
+      renderCalendar();
+    });
+
+    async function loadAvailability() {
+      const status = document.getElementById("cal-status");
+      try {
+        const res = await fetch("/api/availability");
+        if (!res.ok) throw new Error(`HTTP ${res.status}`);
+        const data = await res.json();
+        blockedRanges = Array.isArray(data.blockedRanges) ? data.blockedRanges : [];
+        status.textContent = data.updatedAt
+          ? `Last synced: ${new Date(data.updatedAt).toLocaleString()}`
+          : "Calendar loaded (waiting for AIRBNB_ICS_URL secret).";
+      } catch (err) {
+        status.textContent = "Live sync unavailable right now — please confirm dates on Airbnb.";
+      }
+      renderCalendar();
+    }
+
+    renderCalendar();
+    loadAvailability();
+  </script>
+
+</body>
+</html>
+
+
