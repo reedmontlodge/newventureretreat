@@ -7,7 +7,12 @@
   <meta name="description" content="Explore the layout, amenities, house standards, and Smoky Mountains location for New Venture Retreat at 520 New Venture Way, Sevierville, TN 37876.">
   <link rel="stylesheet" href="/styles.css">
   <style>
-    /* Dark forest-green header matching index.html */
+    /* Smooth scrolling for section jump links */
+    html {
+      scroll-behavior: smooth;
+    }
+
+    /* Dark forest-green header matching the rest of the site */
     .site-header {
       background: #233329;
       border-bottom: 1px solid rgba(255, 255, 255, 0.08);
@@ -25,60 +30,109 @@
       border-color: rgba(255, 255, 255, 0.65);
     }
 
-    /* Full-width hero with deck sunset background */
+    /* Full-screen hero, aligned higher so the Reedmont sign stays unobstructed */
     .hero {
       position: relative;
       display: flex;
-      align-items: center;
+      align-items: flex-start;
       min-height: calc(100vh - 70px);
-      padding: 4rem 0;
+      padding: 3.5rem 0 2rem;
       background-image:
         linear-gradient(
           90deg,
           rgba(22, 34, 28, 0.82) 0%,
-          rgba(22, 34, 28, 0.60) 55%,
-          rgba(22, 34, 28, 0.35) 100%
+          rgba(22, 34, 28, 0.56) 55%,
+          rgba(22, 34, 28, 0.38) 100%
         ),
         url("/inquiry.webp");
       background-size: cover;
-      background-position: center;
+      background-position: center bottom;
       background-repeat: no-repeat;
     }
     .hero > .wrap {
       width: 100%;
     }
+    .hero-split {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: start;
+    }
     .hero h1 {
-      font-size: clamp(2.1rem, 3.6vw, 3.1rem);
+      font-size: clamp(2rem, 3.3vw, 2.85rem);
       line-height: 1.1;
-      margin: 0.4rem 0 0.9rem;
-      max-width: 18ch;
+      margin: 0.4rem 0 0.8rem;
+      max-width: 17ch;
       color: #ffffff;
     }
     .hero p {
-      font-size: 1.05rem;
-      line-height: 1.6;
-      margin: 0 0 1.25rem;
-      max-width: 54ch;
+      font-size: 1rem;
+      line-height: 1.55;
+      margin: 0 0 1.1rem;
+      max-width: 50ch;
       color: rgba(244, 241, 234, 0.92);
     }
     .hero-specs {
       display: inline-flex;
       flex-wrap: wrap;
       gap: 0.5rem 1rem;
-      margin-top: 0.5rem;
-      padding: 0.55rem 1rem;
+      padding: 0.5rem 0.95rem;
       border-radius: 0.5rem;
-      background: rgba(22, 34, 28, 0.68);
+      background: rgba(22, 34, 28, 0.72);
       border: 1px solid rgba(255, 255, 255, 0.2);
       color: #f4f1ea;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
     }
+
+    /* Quick-jump navigation card on the right */
+    .hero-jumps {
+      background: rgba(22, 34, 28, 0.76);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 0.75rem;
+      padding: 1.25rem 1.4rem;
+      backdrop-filter: blur(6px);
+      justify-self: end;
+      width: 100%;
+      max-width: 19rem;
+    }
+    .hero-jumps .jump-label {
+      display: block;
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: rgba(244, 241, 234, 0.7);
+      margin-bottom: 0.75rem;
+    }
+    .hero-jumps a {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 0.65rem 0;
+      color: #f4f1ea;
+      text-decoration: none;
+      font-size: 0.96rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      transition: color 0.15s ease, transform 0.15s ease;
+    }
+    .hero-jumps a:hover {
+      color: #ffffff;
+      transform: translateX(4px);
+    }
+
     @media (max-width: 52rem) {
       .hero {
         min-height: auto;
-        padding: 3rem 0;
+        padding: 2.5rem 0 3rem;
+      }
+      .hero-split {
+        grid-template-columns: 1fr;
+        gap: 1.75rem;
       }
       .hero h1 {
+        max-width: none;
+      }
+      .hero-jumps {
+        justify-self: start;
         max-width: none;
       }
     }
@@ -102,24 +156,35 @@
 
     <section class="hero">
       <div class="wrap">
-        <span class="eyebrow">The property</span>
-        <h1>Thoughtful mountain living without the friction.</h1>
-        <p>
-          New Venture Retreat is operated by Reedmont Lodge at 520 New Venture Way,
-          Sevierville, TN 37876—set up so guests can unpack once, cook real meals,
-          and spend their days outdoors or resting comfortably.
-        </p>
-        <div class="hero-specs">
-          <span>10 Guests</span>
-          <span>·</span>
-          <span>4 Bedrooms + Game Room</span>
-          <span>·</span>
-          <span>4.5 Bathrooms</span>
+        <div class="hero-split">
+          <div>
+            <span class="eyebrow">The property</span>
+            <h1>Thoughtful mountain living without the friction.</h1>
+            <p>
+              New Venture Retreat is operated by Reedmont Lodge at 520 New Venture Way,
+              Sevierville, TN 37876—set up so guests can unpack once, cook real meals,
+              and spend their days outdoors or resting comfortably.
+            </p>
+            <div class="hero-specs">
+              <span>10 Guests</span>
+              <span>·</span>
+              <span>4 Bedrooms + Game Room</span>
+              <span>·</span>
+              <span>4.5 Bathrooms</span>
+            </div>
+          </div>
+
+          <nav class="hero-jumps" aria-label="On this page">
+            <span class="jump-label">Explore this page</span>
+            <a href="#priorities">What we prioritize <span>&darr;</span></a>
+            <a href="#inside">Inside the stay <span>&darr;</span></a>
+            <a href="#location">Location &amp; house basics <span>&darr;</span></a>
+          </nav>
         </div>
       </div>
     </section>
 
-    <section>
+    <section id="priorities">
       <div class="wrap">
         <h2>What we prioritize</h2>
         <p class="lede">
@@ -143,7 +208,7 @@
       </div>
     </section>
 
-    <section class="section-alt">
+    <section id="inside" class="section-alt">
       <div class="wrap">
         <h2>Inside the stay</h2>
         <p class="lede">
@@ -167,7 +232,7 @@
       </div>
     </section>
 
-    <section>
+    <section id="location">
       <div class="wrap">
         <h2>Location &amp; house basics</h2>
         <p class="lede">
