@@ -130,21 +130,39 @@
     @media (max-width: 52rem) {
       .hero {
         min-height: auto;
-        padding: 2.5rem 0 3rem;
+        padding: 2rem 0 2.5rem;
+        background-position: center bottom;
+      }
+      .hero > .wrap {
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
       }
       .hero-split {
-        grid-template-columns: 1fr;
-        gap: 1.75rem;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 1.5rem;
+      }
+      .hero-split > div {
+        max-width: none;
       }
       .hero h1 {
+        font-size: 2rem;
         max-width: none;
+      }
+      .hero-specs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.35rem 0.75rem;
+        width: 100%;
       }
       .hero-jumps {
-        justify-self: start;
+        justify-self: stretch;
         max-width: none;
+        width: 100%;
       }
     }
-  </style>
+ 
+ </style>
 </head>
 <body>
 
