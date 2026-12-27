@@ -49,15 +49,23 @@
       background-position: center bottom;
       background-repeat: no-repeat;
     }
+    
     .hero > .wrap {
       width: 100%;
+      max-width: none;
+      padding-left: 2.5rem;
+      padding-right: 2.5rem;
     }
     .hero-split {
-      display: grid;
-      grid-template-columns: 1.2fr 0.8fr;
-      gap: 3rem;
-      align-items: start;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 2rem;
     }
+    .hero-split > div {
+      max-width: 24rem;
+    }
+        
     .hero h1 {
       font-size: clamp(2rem, 3.3vw, 2.85rem);
       line-height: 1.1;
