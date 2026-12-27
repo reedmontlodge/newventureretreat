@@ -129,18 +129,21 @@
 
     @media (max-width: 52rem) {
       .hero {
-        min-height: auto;
-        padding: 2rem 0 2.5rem;
+        min-height: 100svh;
+        padding: 2rem 0 2rem;
         background-position: center bottom;
       }
       .hero > .wrap {
         padding-left: 1.25rem;
         padding-right: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
       }
       .hero-split {
         flex-direction: column;
         align-items: stretch;
-        gap: 1.5rem;
+        gap: 10rem; /* opens a window right over the Reedmont stone sign */
       }
       .hero-split > div {
         max-width: none;
